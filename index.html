@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHUHA.exe — Reality Is Not Responding</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg:#080710;
+  --panel:#11101d;
+  --panel2:#171426;
+  --pink:#ff5ca8;
+  --cyan:#65e9ed;
+  --purple:#a78bfa;
+  --white:#eeeaf8;
+  --muted:#88849e;
+  --green:#8affbd;
+  --red:#ff647c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:
+  radial-gradient(ellipse at 15% 10%,#241333 0,transparent 40%),
+  radial-gradient(ellipse at 90% 80%,#10212b 0,transparent 35%),
+  var(--bg);
+  color:var(--white);font-family:'Space Mono',monospace;
+  min-height:100vh;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:5;
+  opacity:.12;background:repeating-linear-gradient(
+    transparent 0px,transparent 3px,#fff 4px);
+}
+.noise{
+  position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+*{scrollbar-color:#49345f #100e19}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(920px,92%);margin:auto;padding:28px 0 70px;position:relative;z-index:2}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border-bottom:1px solid #ffffff20;padding-bottom:15px;font-size:11px;color:var(--muted)}
+.status{color:var(--green)}
+.logo{font-family:'Syne';font-weight:800;letter-spacing:2px;color:var(--cyan)}
+.screen{display:none;animation:appear .45s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{padding:85px 0 50px;text-align:center}
+.kicker{font-size:11px;color:var(--pink);letter-spacing:3px}
+h1{font-family:'Syne';font-size:clamp(42px,9vw,82px);line-height:.98;
+  letter-spacing:-4px;margin:20px 0}
+h1 span{color:var(--cyan);text-shadow:3px 3px 0 #ff5ca833}
+.subtitle{color:var(--muted);font-size:12px;line-height:2;max-width:560px;margin:22px auto}
+.glitchbox{border:1px solid #ff5ca866;background:#ff5ca80b;padding:16px;
+  max-width:540px;margin:35px auto;text-align:left;font-size:11px;line-height:2}
+.glitchbox b{color:var(--pink)}
+.primary,.secondary,.choice,.suspectBtn{
+  border:1px solid var(--cyan);background:#65e9ed12;color:var(--cyan);
+  padding:14px 18px;transition:.2s;font-weight:bold;font-size:11px;
+}
+.primary:hover,.secondary:hover,.choice:hover,.suspectBtn:hover{
+  background:var(--cyan);color:#080710;transform:translateY(-2px)}
+.secondary{border-color:#ffffff30;color:var(--white);background:#ffffff08}
+.danger{border-color:var(--pink);color:var(--pink);background:#ff5ca80c}
+.danger:hover{background:var(--pink);color:#080710}
+.sectionTitle{font-family:'Syne';font-size:clamp(25px,5vw,39px);margin:38px 0 10px}
+.muted{color:var(--muted);font-size:11px;line-height:1.9}
+.panel{background:linear-gradient(145deg,#171426,#100e19);
+  border:1px solid #ffffff20;padding:23px;margin:18px 0}
+.panelHead{font-size:10px;letter-spacing:2px;color:var(--purple);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.evidence{
+  border:1px solid #ffffff20;background:#ffffff05;padding:17px;
+  text-align:left;color:var(--white);min-height:130px;width:100%;
+}
+.evidence:hover{border-color:var(--purple);background:#a78bfa10}
+.evidence.found{border-color:var(--green);background:#8affbd0a}
+.evidence .symbol{font-size:22px;display:block;margin-bottom:12px}
+.evidence b{font-family:'Syne';font-size:15px;display:block;margin-bottom:8px}
+.evidence small{font-size:10px;color:var(--muted);line-height:1.6}
+.progress{height:5px;background:#ffffff15;margin:20px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));width:0%;transition:.3s}
+.suspect{
+  border:1px solid #ffffff20;padding:18px;background:#ffffff05;
+}
+.suspect h3{font-family:'Syne';font-size:19px;margin:0 0 8px}
+.suspect .tag{color:var(--pink);font-size:9px;letter-spacing:1px}
+.suspect p{font-size:10px;color:var(--muted);line-height:1.8}
+.dialogue{border-left:3px solid var(--pink);padding:15px 18px;
+  background:#ff5ca80a;margin:18px 0;font-size:12px;line-height:2;min-height:95px}
+.dialogue strong{color:var(--cyan)}
+.choices{display:grid;gap:10px;margin:18px 0}
+.choice{text-align:left;width:100%;border-color:#ffffff25;color:var(--white);
+  background:#ffffff06;line-height:1.6}
+.choice:hover{border-color:var(--pink);background:#ff5ca815;color:var(--white)}
+.choice:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row button{flex:1}
+.pill{display:inline-block;padding:5px 9px;border:1px solid #ffffff25;
+  color:var(--muted);font-size:9px;margin:3px}
+.pill.good{border-color:var(--green);color:var(--green)}
+.pill.bad{border-color:var(--pink);color:var(--pink)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#20192c;border:1px solid var(--purple);padding:12px 18px;
+  font-size:10px;z-index:20;display:none;max-width:90%;text-align:center}
+.ending{padding:35px 0;text-align:center}
+.bigEmoji{font-size:60px;margin:20px}
+.footer{margin-top:65px;border-top:1px solid #ffffff20;padding-top:18px;
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  color:var(--muted);font-size:9px}
+.hidden{display:none!important}
+@media(max-width:600px){
+  .hero{padding:60px 0 35px}
+  h1{letter-spacing:-2px}
+  .panel{padding:17px}
+  .topbar{font-size:9px}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div id="toast"></div>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="logo">AMSIE LABS // 016</div>
+  <div class="status">● SYSTEM UNSTABLE</div>
+  <div>BUILD 25.12.16</div>
+</header>
+
+<!-- INTRO -->
+<section class="screen active" id="intro">
+  <div class="hero">
+    <div class="kicker">A VERY UNNECESSARY INVESTIGATION</div>
+    <h1>CHUHA<span>.exe</span></h1>
+    <div style="font-family:Syne;font-weight:700;font-size:clamp(18px,4vw,27px)">
+      REALITY IS NOT RESPONDING.
+    </div>
+    <p class="subtitle">
+      At approximately whenever the system felt like it,
+      one Chuha became five Chuhas.<br>
+      Nobody knows why. Nobody is taking responsibility.
+    </p>
+    <div class="glitchbox">
+      <b>!!! CRITICAL SYSTEM ALERT !!!</b><br>
+      5 IDENTICAL FILES DETECTED.<br>
+      1 ORIGINAL REQUIRED.<br>
+      4 UNNECESSARY COPIES TO BE DEALT WITH.<br>
+      <span style="color:var(--red)">WARNING: ONE OF THEM MAY BE LYING.</span>
+    </div>
+    <button class="primary" onclick="startGame()">INITIALISE INVESTIGATION →</button>
+    <p class="muted" style="margin-top:25px">CASE OFFICER: AMSIE<br>AUTHORITY LEVEL: QUESTIONABLE</p>
+  </div>
+</section>
+
+<!-- BRIEFING -->
+<section class="screen" id="briefing">
+  <div class="kicker">PHASE 01 / BRIEFING</div>
+  <h2 class="sectionTitle">The situation is embarrassing.</h2>
+  <p class="muted">A brief summary from the system. It is not doing well.</p>
+  <div class="panel">
+    <div class="panelHead">INCIDENT REPORT #CH-016</div>
+    <p style="font-size:12px;line-height:2">
+      Five versions of Chuha have appeared inside the same digital environment.
+      All five have his name. All five have his face. All five insist that
+      they are the original.
+    </p>
+    <p style="font-size:12px;line-height:2">
+      The system attempted to resolve the issue automatically.
+      It accidentally created a sixth folder named
+      <span style="color:var(--pink)">"chuha_backup_REAL_final2"</span>.
+    </p>
+    <p style="font-size:12px;line-height:2">
+      You have been appointed investigator because apparently
+      nobody else was available.
+    </p>
+  </div>
+  <div class="panel">
+    <div class="panelHead">YOUR OBJECTIVE</div>
+    <p style="font-size:12px;line-height:2">
+      Collect evidence. Interrogate suspects. Find contradictions.
+      Identify the original Chuha.
+    </p>
+    <p class="muted">You do not need to trust anybody. Especially not the one who says "trust me".</p>
+  </div>
+  <button class="primary" onclick="showScreen('investigate')">OPEN CASE FILE →</button>
+</section>
+
+<!-- INVESTIGATION -->
+<section class="screen" id="investigate">
+  <div class="kicker">PHASE 02 / EVIDENCE COLLECTION</div>
+  <h2 class="sectionTitle">Search the system.</h2>
+  <p class="muted">Click every suspicious file. Some evidence may be more useful than others.</p>
+  <div class="row" style="justify-content:space-between">
+    <span class="pill">FILES RECOVERED: <b id="evidenceCount">0</b>/5</span>
+    <span class="pill">CASE: OPEN</span>
+  </div>
+  <div class="progress"><div id="evidenceProgress"></div></div>
+  <div class="grid" id="evidenceGrid"></div>
+  <div class="panel">
+    <div class="panelHead">RECOVERED EVIDENCE</div>
+    <div id="evidenceLog" class="muted">Nothing recovered yet. Excellent work, detective.</div>
+  </div>
+  <button class="primary" id="toInterrogation" onclick="showScreen('interrogate')" disabled>
+    PROCEED TO INTERROGATION →
+  </button>
+</section>
+
+<!-- INTERROGATION -->
+<section class="screen" id="interrogate">
+  <div class="kicker">PHASE 03 / INTERROGATION</div>
+  <h2 class="sectionTitle">Five suspects. Zero brain cells.</h2>
+  <p class="muted">Choose a suspect. Ask questions. Pay attention to their answers.</p>
+  <div class="grid" id="suspectGrid"></div>
+  <div class="panel hidden" id="interviewPanel">
+    <div class="panelHead" id="suspectLabel">INTERROGATION ROOM</div>
+    <h2 class="sectionTitle" id="suspectName" style="font-size:25px;margin:5px 0"></h2>
+    <div class="dialogue" id="dialogue">
+      <strong>AMSIE:</strong> State your case.
+    </div>
+    <div class="choices" id="questionChoices"></div>
+    <button class="secondary" onclick="closeInterview()">← BACK TO SUSPECTS</button>
+  </div>
+  <div class="panel">
+    <div class="panelHead">INVESTIGATOR NOTES</div>
+    <div id="interviewNotes" class="muted">No statements recorded.</div>
+  </div>
+  <button class="primary" onclick="showAccusation()">MAKE YOUR FINAL ACCUSATION →</button>
+</section>
+
+<!-- ACCUSATION -->
+<section class="screen" id="accuse">
+  <div class="kicker">FINAL PHASE / THE VERDICT</div>
+  <h2 class="sectionTitle">Choose your Chuha.</h2>
+  <p class="muted">You have investigated. You have interrogated. You have probably lost patience.</p>
+  <div class="panel">
+    <div class="panelHead">FINAL EVIDENCE REVIEW</div>
+    <div id="finalReview" class="muted"></div>
+  </div>
+  <div class="grid" id="accuseGrid"></div>
+  <p class="muted" style="margin-top:20px">Once you submit your accusation, there is no going back. Dramatic, isn't it?</p>
+</section>
+
+<!-- ENDING -->
+<section class="screen" id="ending">
+  <div class="ending">
+    <div class="kicker">INVESTIGATION COMPLETE</div>
+    <div class="bigEmoji" id="endingEmoji">🧾</div>
+    <h2 class="sectionTitle" id="endingTitle"></h2>
+    <div class="panel" style="text-align:left">
+      <div class="panelHead">OFFICIAL VERDICT</div>
+      <p id="endingText" style="font-size:12px;line-height:2"></p>
+    </div>
+    <div class="panel">
+      <div class="panelHead">INVESTIGATOR PERFORMANCE</div>
+      <h2 id="endingGrade" style="font-family:Syne;color:var(--cyan)"></h2>
+      <p id="endingComment" class="muted"></p>
+    </div>
+    <button class="primary" onclick="showScreen('postscript')">OPEN CLASSIFIED POST-SCRIPT →</button>
+  </div>
+</section>
+
+<!-- SECRET POSTSCRIPT -->
+<section class="screen" id="postscript">
+  <div class="kicker">BONUS FILE / AMSIE'S NOTE</div>
+  <div class="hero" style="padding-top:55px">
+    <div class="bigEmoji">🫵</div>
+    <h2 class="sectionTitle">A final observation.</h2>
+    <p class="subtitle" style="color:var(--white)">
+      After extensive investigation, multiple interrogations,
+      and an alarming amount of unnecessary paperwork...
+    </p>
+    <div class="glitchbox">
+      <b>THE ACTUAL PROBLEM:</b><br><br>
+      There is only one Chuha.<br>
+      Unfortunately, he comes with five different operating modes,
+      seventeen open tabs, and absolutely no user documentation.<br><br>
+      <span style="color:var(--cyan)">SYSTEM CONCLUSION: UNIQUE, BUT HIGHLY UNSTABLE.</span>
+    </div>
+    <p style="font-family:Syne;font-size:20px;font-weight:700;color:var(--pink)">
+      Case closed. Probably.
+    </p>
+    <p class="muted">Prepared, investigated and mildly inconvenienced by<br><b style="color:var(--cyan)">AMSIE</b></p>
+    <button class="secondary" onclick="location.reload()">RESTART THE NONSENSE ↻</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>CHUHA.exe // PROPERTY OF AMSIE LABS</span>
+  <span>DO NOT FEED THE DUPLICATES</span>
+</footer>
+</div>
+
+<script>
+const evidence = [
+ {id:0,icon:"📁",name:"The suspicious folder",desc:"A folder named 'original_chuha_REAL'.",detail:"Inside: three more folders named 'original_chuha_REAL'. The system has no sense of organisation.",clue:"All copies were created at the exact same time."},
+ {id:1,icon:"🕒",name:"Activity log",desc:"A record of what the suspects were doing.",detail:"One file shows activity marked 'last seen: 2 minutes ago'. Another says 'last seen: yesterday'. Both claim to be online.",clue:"The original file has an inconsistent timestamp."},
+ {id:2,icon:"📝",name:"A handwritten note",desc:"Found under a pile of digital dust.",detail:"It reads: 'If anyone asks, I was never here. Also who ate my snacks?'",clue:"The handwriting matches only one suspect's statement."},
+ {id:3,icon:"🎨",name:"Drawing file",desc:"An unfinished drawing saved on the desktop.",detail:"The file is titled 'final_final_please_work'. It contains a drawing, a random circle, and a very confused stick figure.",clue:"One suspect recognised the drawing immediately."},
+ {id:4,icon:"💤",name:"Sleep report",desc:"A report generated by the system.",detail:"The system recorded one suspect as 'inactive'. The inactivity was so consistent that it became suspicious.",clue:"One suspect's alibi is literally that they were asleep."}
+];
+
+const suspects = [
+ {id:0,name:"Chuha.exe",tag:"THE CONFIDENT ONE",desc:"Claims to be the original. Has suspiciously rehearsed answers.",intro:"Finally. Someone competent. I am obviously the original Chuha. Can we finish this? I have important things to do.",answers:[
+  ["Why should I believe you?","Because I said so. Is that not enough? I feel like we're wasting valuable time here."],
+  ["What do you remember about the incident?","A bright light. A loud error sound. And someone blaming the WiFi. Typical."],
+  ["What do you think of the other versions?","Impostors. Every single one. Especially the one with the weird filename."],
+  ["What's in the drawing file?","A masterpiece. Obviously. Don't ask me to explain the circle."]
+ ]},
+ {id:1,name:"Chuha_final_FINAL",tag:"THE OVERCONFIDENT COPY",desc:"Believes the word FINAL makes everything official.",intro:"You found me. Good. I am the final version. The others are drafts. This is basic file management.",answers:[
+  ["Why are you named FINAL?","Because I am FINAL. The extra FINAL is for legal reasons."],
+  ["What do you remember?","I remember being saved. Then saved again. Then saved again. It was a difficult day."],
+  ["Are you the original?","Original is a social construct. I am the improved version."],
+  ["What is your alibi?","I was being updated. The update is still pending."]
+ ]},
+ {id:2,name:"Chuha_2",tag:"THE CONFUSED ONE",desc:"Doesn't know why he's here. Fair enough.",intro:"Wait. Five of us? Why? Who made the other four? Am I supposed to know them?",answers:[
+  ["Are you the original?","I don't know. I just woke up here. Is there a form I need to fill?"],
+  ["What do you remember?","There was a pop-up. I clicked something. It said 'Are you sure?' I was not sure."],
+  ["Do you recognise the note?","Oh. The snacks note. I wrote that. I still want my snacks."],
+  ["What do you think of the others?","They seem confident. That's usually a warning sign."]
+ ]},
+ {id:3,name:"Chuha (real)",tag:"THE SLEEPING SUSPECT",desc:"Has not been particularly available for questioning.",intro:"...hmm? What? Is it morning? Why are there so many of me?",answers:[
+  ["Where were you during the incident?","I was sleeping. Next question."],
+  ["Are you the original?","I mean... I think so? I wasn't aware there was an audition."],
+  ["Do you remember the drawing?","Yeah. I made that. I was going to finish it. Eventually."],
+  ["Why should I believe you?","You can believe whoever you want. Can I go back to sleep now?"]
+ ]},
+ {id:4,name:"Unknown Chuha",tag:"THE UNCOOPERATIVE ONE",desc:"Has refused to provide a useful answer so far.",intro:"...",answers:[
+  ["State your identity.","No."],
+  ["What are you hiding?","A lot of things. Mostly my patience."],
+  ["Are you the original?","Define original."],
+  ["Do you know who caused this?","The system. Obviously. It has been making questionable decisions all day."]
+ ]}
+];
+
+let found = new Set();
+let asked = {};
+let selectedSuspect = null;
+let statements = [];
+let accusation = null;
+let toastTimer;
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;t.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.style.display="none",2400);
+}
+function startGame(){showScreen("briefing")}
+function renderEvidence(){
+ const grid=document.getElementById("evidenceGrid");
+ grid.innerHTML="";
+ evidence.forEach(e=>{
+  const btn=document.createElement("button");
+  btn.className="evidence "+(found.has(e.id)?"found":"");
+  btn.innerHTML=`<span class="symbol">${e.icon}</span><b>${e.name}</b><small>${found.has(e.id)?"✓ RECOVERED":e.desc}</small>`;
+  btn.onclick=()=>openEvidence(e.id);
+  grid.appendChild(btn);
+ });
+ updateEvidence();
+}
+function openEvidence(id){
+ const e=evidence[id];
+ if(found.has(id)){toast("Already recovered. Stop opening the same folder.");return}
+ found.add(id);
+ toast("Evidence recovered: "+e.name);
+ document.getElementById("evidenceLog").innerHTML=
+  [...found].map(i=>`<p><b style="color:var(--cyan)">${evidence[i].name}</b><br>${evidence[i].detail}<br><span style="color:var(--pink)">CLUE: ${evidence[i].clue}</span></p>`).join("");
+ renderEvidence();
+}
+function updateEvidence(){
+ document.getElementById("evidenceCount").textContent=found.size;
+ document.getElementById("evidenceProgress").style.width=(found.size/5*100)+"%";
+ document.getElementById("toInterrogation").disabled=found.size<3;
+}
+function renderSuspects(){
+ const grid=document.getElementById("suspectGrid");
+ grid.innerHTML="";
+ suspects.forEach(s=>{
+  const card=document.createElement("div");card.className="suspect";
+  card.innerHTML=`<div class="tag">${s.tag}</div><h3>${s.name}</h3><p>${s.desc}</p><button class="suspectBtn" style="width:100%">INTERROGATE →</button>`;
+  card.querySelector("button").onclick=()=>interview(s.id);
+  grid.appendChild(card);
+ });
+}
+function interview(id){
+ selectedSuspect=id;
+ const s=suspects[id];
+ document.getElementById("interviewPanel").classList.remove("hidden");
+ document.getElementById("suspectLabel").textContent="INTERROGATION ROOM // SUSPECT 0"+(id+1);
+ document.getElementById("suspectName").textContent=s.name;
+ document.getElementById("dialogue").innerHTML=`<strong>${s.name}:</strong> ${s.intro}`;
+ const box=document.getElementById("questionChoices");
+ box.innerHTML="";
+ s.answers.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.textContent=(asked[id+"-"+i]?"✓ ":"")+a[0];
+  b.disabled=!!asked[id+"-"+i];
+  b.onclick=()=>askQuestion(id,i);
+  box.appendChild(b);
+ });
+ document.getElementById("interviewPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function askQuestion(id,i){
+ const s=suspects[id],a=s.answers[i];
+ asked[id+"-"+i]=true;
+ document.getElementById("dialogue").innerHTML=`<strong>AMSIE:</strong> ${a[0]}<br><br><strong>${s.name}:</strong> ${a[1]}`;
+ statements.push({suspect:s.name,question:a[0],answer:a[1]});
+ updateNotes();
+ interview(id);
+}
+function updateNotes(){
+ const n=document.getElementById("interviewNotes");
+ n.innerHTML=statements.length?statements.map(x=>`<p><b style="color:var(--cyan)">${x.suspect}</b><br>${x.question}<br><span style="color:var(--muted)">${x.answer}</span></p>`).join(""):"No statements recorded.";
+}
+function closeInterview(){
+ document.getElementById("interviewPanel").classList.add("hidden");
+}
+function showAccusation(){
+ if(statements.length<2){toast("Maybe ask at least two questions before accusing someone.");return}
+ document.getElementById("finalReview").innerHTML=
+ `Evidence recovered: ${found.size}/5<br>Questions asked: ${statements.length}<br>Suspects questioned: ${new Set(statements.map(s=>s.suspect)).size}/5<br><br>Remember: confidence is not proof.`;
+ const grid=document.getElementById("accuseGrid");
+ grid.innerHTML="";
+ suspects.forEach(s=>{
+  const b=document.createElement("button");
+  b.className="evidence";
+  b.innerHTML=`<span class="symbol">👤</span><b>${s.name}</b><small>${s.tag}</small>`;
+  b.onclick=()=>makeAccusation(s.id);
+  grid.appendChild(b);
+ });
+ showScreen("accuse");
+}
+function makeAccusation(id){
+ accusation=id;
+ let title,emoji,verdict,grade,comment;
+ const allEvidence=found.size===5;
+ const allSuspects=new Set(statements.map(s=>s.suspect)).size;
+ const allQuestions=Object.keys(asked).length;
+ const thorough=allEvidence&&allSuspects===5&&allQuestions>=8;
+
+ if(thorough && id===3){
+  emoji="🏆";title="THE ORIGINAL HAS BEEN FOUND.";
+  verdict="After examining all five files, checking the timestamps, and interrogating every suspect, you identified Chuha (real). The sleeping alibi was suspiciously consistent. The drawing matched. The rest were either unfinished copies, confused exports, or a folder with an identity crisis. The original is confirmed.";
+  grade="S+ // ELITE INVESTIGATOR";
+  comment="You collected everything, questioned everyone, and somehow survived the investigation. AMSIE LABS approves. Barely.";
+ }else if(id===3){
+  emoji="🕵️";title="CORRECT SUSPECT. INCOMPLETE CASE.";
+  verdict="You picked Chuha (real). Correct. But the investigation was not thorough enough to fully establish the case. The system is filing this under 'technically correct, emotionally exhausting'.";
+  grade="A // INSTINCTS DETECTED";
+  comment="Good instincts. The evidence department would like a word with you.";
+ }else if(id===1){
+  emoji="📂";title="YOU TRUSTED A FILE NAME.";
+  verdict="You accused Chuha_final_FINAL. A bold decision. Unfortunately, naming a file FINAL does not make it the original. The system has rejected your paperwork and is asking you to stop creating folders.";
+  grade="C // FILE MANAGEMENT VICTIM";
+  comment="You have been defeated by the concept of saving a document.";
+ }else if(id===0){
+  emoji="🎤";title="CONFIDENCE WON THE CASE?";
+  verdict="You chose Chuha.exe. He sounded convincing. He also sounded like someone who rehearsed this speech in front of a mirror. The evidence does not support your accusation.";
+  grade="B- // EASILY IMPRESSED";
+  comment="Next time, ask for evidence instead of a TED Talk.";
+ }else if(id===2){
+  emoji="❓";title="THE CONFUSED ONE??";
+  verdict="You chose Chuha_2. He was confused, yes. But confusion is not proof of originality. The investigation has concluded that you and this suspect may have the same amount of information.";
+  grade="C+ // CHAOS DETECTED";
+  comment="You have successfully made the situation more confusing.";
+ }else{
+  emoji="🚫";title="THE UNKNOWN SUSPECT.";
+  verdict="You chose Unknown Chuha. He refused to cooperate, which is suspicious. But refusing to answer questions is not the same as being the original. The system would like to remind you that mystery is not evidence.";
+  grade="B // SUSPICION OVERLOAD";
+  comment="You saw one mysterious person and immediately wrote a whole conspiracy.";
+ }
+ if(thorough && id!==3){
+  grade="A- // VERY THOROUGH, VERY WRONG";
+  comment="You did the research. You just chose the wrong person. It happens. The system is still disappointed.";
+ }
+ document.getElementById("endingEmoji").textContent=emoji;
+ document.getElementById("endingTitle").textContent=title;
+ document.getElementById("endingText").textContent=verdict;
+ document.getElementById("endingGrade").textContent=grade;
+ document.getElementById("endingComment").textContent=comment;
+ showScreen("ending");
+}
+renderEvidence();
+renderSuspects();
+</script>
+</body>
+</html>
